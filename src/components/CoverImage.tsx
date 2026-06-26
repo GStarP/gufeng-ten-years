@@ -9,7 +9,7 @@ interface Props {
 export default function CoverImage({ src, alt, className }: Props) {
   const [failed, setFailed] = useState(false)
   if (!src || failed) {
-    return <div data-testid="cover-placeholder" className={className} aria-label={alt} />
+    return <div data-testid="cover-placeholder" className={className} role="img" aria-label={alt} />
   }
   return (
     <img

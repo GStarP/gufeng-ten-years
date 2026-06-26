@@ -10,5 +10,5 @@ export default function QrCode({ text, size = 64 }: Props) {
   useEffect(() => {
     if (ref.current) QRCode.toCanvas(ref.current, text, { width: size, margin: 1 }).catch(() => {})
   }, [text, size])
-  return <canvas ref={ref} aria-label="二维码" />
+  return <canvas ref={ref} role="img" aria-label="二维码" />
 }

@@ -11,16 +11,15 @@ describe('CoverImage', () => {
   })
 
   it('src 为空时渲染占位', () => {
-    render(<CoverImage src="" alt="c" />)
-    expect(screen.queryByRole('img')).toBeNull()
+    const { container } = render(<CoverImage src="" alt="c" />)
+    expect(container.querySelector('img')).toBeNull()
     expect(screen.getByTestId('cover-placeholder')).toBeInTheDocument()
   })
 
   it('img 加载失败时切换为占位', () => {
-    render(<CoverImage src="https://x/y.jpg" alt="c" />)
-    const img = screen.getByRole('img')
-    fireEvent(img, new Event('error'))
+    const { container } = render(<CoverImage src="https://x/y.jpg" alt="c" />)
+    fireEvent(screen.getByRole('img'), new Event('error'))
+    expect(container.querySelector('img')).toBeNull()
     expect(screen.getByTestId('cover-placeholder')).toBeInTheDocument()
-    expect(screen.queryByRole('img')).toBeNull()
   })
 })

@@ -20,7 +20,7 @@ export default function SelectScreen({ game }: Props) {
   return (
     <div className="app-frame">
       <YearAxis years={YEARS} current={year} selectedYears={state.selections} onJump={jumpTo} />
-      <div className="song-grid">
+      <div className="song-grid fade-in" key={year}>
         {list.map((song, i) => (
           <SongCard
             key={i}

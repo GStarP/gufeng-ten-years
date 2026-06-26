@@ -15,10 +15,10 @@ export default function ResultScreen({ game }: Props) {
 
   const onSave = () => {
     if (!scrollRef.current) return
-    exportElementImage(scrollRef.current, 'gufeng-ten-years.png', {
+    void exportElementImage(scrollRef.current, 'gufeng-ten-years.png', {
       onLoading: () => setSaving(true),
       onDone: () => setSaving(false),
-    })
+    }).catch(() => {})
   }
 
   return (

@@ -13,7 +13,9 @@ export default function SongCard({ song, selected, onSelect }: Props) {
     <div
       className={`song-card${selected ? ' selected' : ''}`}
       onClick={onSelect}
+      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onSelect(); } }}
       role="button"
+      tabIndex={0}
       aria-pressed={selected}
     >
       <CoverImage src={song.cover} alt={`${song.title} 封面`} className="thumb" />
