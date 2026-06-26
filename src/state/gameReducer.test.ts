@@ -26,29 +26,33 @@ describe('gameReducer', () => {
     expect(s.selections[2017]).toBe(2)
   })
 
-  it('NEXT_YEAR 当年已选时前进一年', () => {
+  it('ADVANCE 当年未选时不动', () => {
+    const s = gameReducer({ ...initialState, screen: 'select' }, { type: 'ADVANCE' })
+    expect(s.currentYear).toBe(2015)
+    expect(s.screen).toBe('select')
+  })
+
+  it('ADVANCE 当年已选、有未选年时跳到最早未选年', () => {
     let s = gameReducer(initialState, { type: 'START' })
     s = gameReducer(s, { type: 'SELECT', year: 2015, index: 0 })
-    s = gameReducer(s, { type: 'NEXT_YEAR' })
+    s = gameReducer(s, { type: 'ADVANCE' })
     expect(s.currentYear).toBe(2016)
     expect(s.screen).toBe('select')
   })
 
-  it('NEXT_YEAR 当年未选时不动', () => {
-    const s = gameReducer({ ...initialState, screen: 'select' }, { type: 'NEXT_YEAR' })
-    expect(s.currentYear).toBe(2015)
+  it('ADVANCE 跳过年份后：跳到最早未选年（含回跳）', () => {
+    let s = gameReducer(initialState, { type: 'START' })
+    s = gameReducer(s, { type: 'SELECT', year: 2015, index: 0 })
+    s = gameReducer(s, { type: 'JUMP_TO', year: 2017 })
+    s = gameReducer(s, { type: 'SELECT', year: 2017, index: 0 })
+    s = gameReducer(s, { type: 'ADVANCE' })
+    expect(s.currentYear).toBe(2016)
   })
 
-  it('FINISH 在 2025 且 11 年全选时进入圈名页', () => {
-    let s = { ...initialState, screen: 'select' as const, currentYear: 2025 as const, selections: allSelected() }
-    s = gameReducer(s, { type: 'FINISH' })
+  it('ADVANCE 全选时进入圈名页', () => {
+    let s = { ...initialState, screen: 'select' as const, selections: allSelected() }
+    s = gameReducer(s, { type: 'ADVANCE' })
     expect(s.screen).toBe('name')
-  })
-
-  it('FINISH 未全选时不动', () => {
-    let s = { ...initialState, screen: 'select' as const, currentYear: 2025 as const, selections: { 2025: 0 } }
-    s = gameReducer(s, { type: 'FINISH' })
-    expect(s.screen).toBe('select')
   })
 
   it('JUMP_TO 跳到任意年并留在选歌页', () => {

@@ -13,8 +13,7 @@ export interface GameState {
 export type Action =
   | { type: 'START' }
   | { type: 'SELECT'; year: Year; index: number }
-  | { type: 'NEXT_YEAR' }
-  | { type: 'FINISH' }
+  | { type: 'ADVANCE' }
   | { type: 'JUMP_TO'; year: Year }
   | { type: 'SET_CIRCLE'; value: string }
   | { type: 'GENERATE' };
@@ -34,14 +33,12 @@ export function gameReducer(state: GameState, action: Action): GameState {
       return { ...state, screen: 'select', currentYear: 2015 };
     case 'SELECT':
       return { ...state, selections: { ...state.selections, [action.year]: action.index } };
-    case 'NEXT_YEAR': {
+    case 'ADVANCE': {
       if (state.selections[state.currentYear] === undefined) return state;
-      if (state.currentYear >= 2025) return state;
-      return { ...state, currentYear: (state.currentYear + 1) as Year };
+      const next = YEARS.find((y) => state.selections[y] === undefined);
+      if (next === undefined) return { ...state, screen: 'name' };
+      return { ...state, currentYear: next };
     }
-    case 'FINISH':
-      if (state.currentYear === 2025 && allSelected(state.selections)) return { ...state, screen: 'name' };
-      return state;
     case 'JUMP_TO':
       return { ...state, screen: 'select', currentYear: action.year };
     case 'SET_CIRCLE':

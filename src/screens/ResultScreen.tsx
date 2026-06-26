@@ -22,7 +22,7 @@ export default function ResultScreen({ game }: Props) {
   }
 
   return (
-    <div className="app-frame">
+    <div className="app-frame result-layout">
       <div className="scroll" ref={scrollRef}>
         <div className="head">
           <div className="circlename">{state.circleName}</div>
@@ -52,7 +52,9 @@ export default function ResultScreen({ game }: Props) {
           <QrCode text={window.location.href} />
         </div>
       </div>
-      <button className="btn-cinnabar save" onClick={onSave} disabled={saving}>保存为图片</button>
+      <div className="result-bar">
+        <button className="btn-cinnabar" onClick={onSave} disabled={saving}>保存为图片</button>
+      </div>
       {saving && <div className="loading-overlay">生成中…</div>}
     </div>
   )
