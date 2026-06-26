@@ -1,0 +1,57 @@
+{
+  "2015": [
+    { "title": "牵丝戏", "artist": "银临", "cover": "https://picsum.photos/seed/2015-0/200", "preview": "#" },
+    { "title": "锦鲤抄", "artist": "银临", "cover": "https://picsum.photos/seed/2015-1/200", "preview": "#" },
+    { "title": "风起天阑", "artist": "河图", "cover": "https://picsum.photos/seed/2015-2/200", "preview": "#" }
+  ],
+  "2016": [
+    { "title": "半壶纱", "artist": "刘珂矣", "cover": "https://picsum.photos/seed/2016-0/200", "preview": "#" },
+    { "title": "倾尽天下", "artist": "河图", "cover": "https://picsum.photos/seed/2016-1/200", "preview": "#" },
+    { "title": "寒江雪", "artist": "少司命", "cover": "https://picsum.photos/seed/2016-2/200", "preview": "#" }
+  ],
+  "2017": [
+    { "title": "牡丹亭", "artist": "慕寒", "cover": "https://picsum.photos/seed/2017-0/200", "preview": "#" },
+    { "title": "烟花易冷", "artist": "伦桑", "cover": "https://picsum.photos/seed/2017-1/200", "preview": "#" },
+    { "title": "礼仪之邦", "artist": "安九", "cover": "https://picsum.photos/seed/2017-2/200", "preview": "#" }
+  ],
+  "2018": [
+    { "title": "赤伶", "artist": "HITA", "cover": "https://picsum.photos/seed/2018-0/200", "preview": "#" },
+    { "title": "出山", "artist": "花粥", "cover": "https://picsum.photos/seed/2018-1/200", "preview": "#" },
+    { "title": "盗将行", "artist": "花粥", "cover": "https://picsum.photos/seed/2018-2/200", "preview": "#" }
+  ],
+  "2019": [
+    { "title": "芒种", "artist": "音阙诗听", "cover": "https://picsum.photos/seed/2019-0/200", "preview": "#" },
+    { "title": "红昭愿", "artist": "音阙诗听", "cover": "https://picsum.photos/seed/2019-1/200", "preview": "#" },
+    { "title": "吹梦到西洲", "artist": "恋恋故人", "cover": "https://picsum.photos/seed/2019-2/200", "preview": "#" }
+  ],
+  "2020": [
+    { "title": "画皮", "artist": "徐秉龙", "cover": "https://picsum.photos/seed/2020-0/200", "preview": "#" },
+    { "title": "辞九门回忆", "artist": "等什么君", "cover": "https://picsum.photos/seed/2020-1/200", "preview": "#" },
+    { "title": "关山酒", "artist": "等什么君", "cover": "https://picsum.photos/seed/2020-2/200", "preview": "#" }
+  ],
+  "2021": [
+    { "title": "踏山河", "artist": "是七叔", "cover": "https://picsum.photos/seed/2021-0/200", "preview": "#" },
+    { "title": "孤勇者", "artist": "陈奕迅", "cover": "https://picsum.photos/seed/2021-1/200", "preview": "#" },
+    { "title": "星辰大海", "artist": "黄霄雲", "cover": "https://picsum.photos/seed/2021-2/200", "preview": "#" }
+  ],
+  "2022": [
+    { "title": "声声慢", "artist": "银临", "cover": "https://picsum.photos/seed/2022-0/200", "preview": "#" },
+    { "title": "如愿", "artist": "王菲", "cover": "https://picsum.photos/seed/2022-1/200", "preview": "#" },
+    { "title": "浮光", "artist": "周深", "cover": "https://picsum.photos/seed/2022-2/200", "preview": "#" }
+  ],
+  "2023": [
+    { "title": "踏歌寻花", "artist": "慕寒", "cover": "https://picsum.photos/seed/2023-0/200", "preview": "#" },
+    { "title": "大鱼", "artist": "周深", "cover": "https://picsum.photos/seed/2023-1/200", "preview": "#" },
+    { "title": "兰亭序", "artist": "周杰伦", "cover": "https://picsum.photos/seed/2023-2/200", "preview": "#" }
+  ],
+  "2024": [
+    { "title": "一介书生", "artist": "河图", "cover": "https://picsum.photos/seed/2024-0/200", "preview": "#" },
+    { "title": "青花瓷", "artist": "周杰伦", "cover": "https://picsum.photos/seed/2024-1/200", "preview": "#" },
+    { "title": "琵琶行", "artist": "奇然", "cover": "https://picsum.photos/seed/2024-2/200", "preview": "#" }
+  ],
+  "2025": [
+    { "title": "长歌怀", "artist": "银临", "cover": "https://picsum.photos/seed/2025-0/200", "preview": "#" },
+    { "title": "山河令", "artist": "HITA", "cover": "https://picsum.photos/seed/2025-1/200", "preview": "#" },
+    { "title": "归园田居", "artist": "不才", "cover": "https://picsum.photos/seed/2025-2/200", "preview": "#" }
+  ]
+}
