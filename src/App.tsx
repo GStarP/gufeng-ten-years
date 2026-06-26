@@ -1,3 +1,17 @@
+import { useGame } from './state/useGame'
+import HomeScreen from './screens/HomeScreen'
+import SelectScreen from './screens/SelectScreen'
+import NameScreen from './screens/NameScreen'
+import ResultScreen from './screens/ResultScreen'
+
 export default function App() {
-  return <div className="app-frame"><p style={{ padding: 24 }}>脚手架就绪</p></div>
+  const game = useGame()
+  return (
+    <div className="app-frame">
+      {game.state.screen === 'home' && <HomeScreen onStart={game.start} />}
+      {game.state.screen === 'select' && <SelectScreen game={game} />}
+      {game.state.screen === 'name' && <NameScreen game={game} />}
+      {game.state.screen === 'result' && <ResultScreen game={game} />}
+    </div>
+  )
 }
