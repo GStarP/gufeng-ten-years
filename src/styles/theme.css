@@ -257,14 +257,14 @@ input {
 }
 
 .sel-bar {
-  width: calc(100% - 48px);
-  min-height: 82px;
-  margin: 18px auto 18px;
-  padding: 10px 14px;
+  width: calc(100% - 32px);
+  min-height: 64px;
+  margin: 10px auto 10px;
+  padding: 8px 12px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   background: #f4ebd8;
   border: 1px solid rgba(181, 153, 110, 0.52);
   border-radius: 4px;
@@ -281,21 +281,21 @@ input {
 
 .sel-bar .picked.empty {
   color: rgba(95, 98, 93, 0.82);
-  font-size: clamp(18px, 4.6vw, 24px);
+  font-size: clamp(16px, 4.2vw, 22px);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .picked-song {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
+  grid-template-columns: 42px minmax(0, 1fr);
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .picked-cover {
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   border: 1px solid rgba(178, 151, 106, 0.36);
   border-radius: 5px;
   object-fit: cover;
@@ -315,20 +315,20 @@ input {
 
 .picked-title {
   color: #191712;
-  font-size: clamp(18px, 4.6vw, 24px);
+  font-size: clamp(16px, 4.2vw, 22px);
 }
 
 .picked-artist {
-  margin-top: 6px;
+  margin-top: 3px;
   color: #69706d;
-  font-size: clamp(14px, 3.6vw, 20px);
+  font-size: clamp(13px, 3.4vw, 18px);
 }
 
 .sel-bar .btn-cinnabar {
-  width: 92px;
-  height: 41px;
-  padding: 0 12px 3px;
-  font-size: 19px;
+  width: 84px;
+  height: 38px;
+  padding: 0 10px 2px;
+  font-size: 18px;
   letter-spacing: 0.08em;
 }
 
@@ -344,6 +344,8 @@ input {
 
 .select-layout .year-axis {
   flex-shrink: 0;
+  min-height: 48px;
+  padding: 4px 0;
   background: #f4ebd8;
 }
 
@@ -360,18 +362,18 @@ input {
 .song-grid {
   display: grid;
   grid-template-columns: repeat(1, minmax(0, 1fr));
-  gap: 12px;
-  padding: 0 24px 24px;
+  gap: 8px;
+  padding: 0 16px 16px;
 }
 
 .song-card {
-  min-height: 86px;
+  height: 72px;
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr) auto;
+  grid-template-columns: 48px minmax(0, 1fr) 40px;
   align-items: center;
   gap: 10px;
   position: relative;
-  padding: 10px;
+  padding: 8px;
   border: 1px solid rgba(176, 151, 112, 0.56);
   border-radius: 4px;
   background: #fffcf2;
@@ -386,8 +388,8 @@ input {
 }
 
 .song-card .thumb {
-  width: 54px;
-  height: 54px;
+  width: 48px;
+  height: 48px;
   border: 1px solid rgba(178, 151, 106, 0.36);
   border-radius: 5px;
   flex-shrink: 0;
@@ -403,41 +405,43 @@ input {
   overflow: hidden;
   color: #191712;
   font-family: var(--font-title);
-  font-size: clamp(16px, 4vw, 24px);
-  line-height: 1.18;
+  font-size: clamp(17px, 4.6vw, 26px);
+  line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .song-card .artist {
-  margin-top: 9px;
+  margin-top: 4px;
   overflow: hidden;
   color: #69706d;
   font-family: var(--font-title);
-  font-size: clamp(14px, 3.8vw, 22px);
+  font-size: clamp(13px, 3.6vw, 20px);
   line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .song-card .song-play {
-  width: 44px;
-  height: 44px;
-  border: 1px solid rgba(176, 151, 112, 0.56);
+  width: 36px;
+  height: 36px;
+  border: 0;
   border-radius: 50%;
-  background: #f3ead8;
-  color: #a93127;
+  background: transparent;
   cursor: pointer;
-  font-size: 16px;
-  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
+.song-card .song-play img {
+  width: 32px;
+  height: 32px;
+}
+
 .song-card .song-play:active {
-  transform: scale(0.96);
+  transform: scale(0.94);
 }
 
 @keyframes seal-pop {

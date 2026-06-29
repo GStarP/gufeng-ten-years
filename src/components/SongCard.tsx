@@ -33,7 +33,7 @@ export default function SongCard({ song, selected, onSelect }: Props) {
         onClick={onPlay}
         aria-label={`试听 ${song.title}`}
       >
-        ▶
+        <img src="/assets/circle-play.svg" alt="" />
       </button>
     </div>
   )
