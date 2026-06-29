@@ -7,8 +7,8 @@
   --gold: #bd9a62;
   --line: rgba(178, 145, 93, 0.42);
   --shadow: 0 10px 24px rgba(95, 75, 45, 0.16);
-  --font-title: 'FZKai-Z03', 'STKaiti', 'KaiTi', 'Songti SC', serif;
-  --font-body: 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif;
+  --font-title: 'zqfs', 'FZKai-Z03', 'STKaiti', 'KaiTi', 'Songti SC', serif;
+  --font-body: 'zqfs', 'Songti SC', 'Noto Serif CJK SC', 'STSong', serif;
 }
 
 * {
@@ -636,4 +636,9 @@ input {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* 结果页主要部分还会渲染背景图，因此其它部分直接渲染纯色背景 */
+.result-layout {
+  background: #f3e9d2 !important;
 }
