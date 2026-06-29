@@ -407,22 +407,6 @@ input {
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.fade-in {
-  animation: fade-in 0.25s ease-out;
-}
-
 .result-layout {
   min-height: 100svh;
   display: flex;
@@ -503,6 +487,7 @@ input {
   flex-direction: column;
   justify-content: center;
   gap: 4px;
+  padding-left: 8px;
 }
 
 .scroll .block .cover {
@@ -517,6 +502,7 @@ input {
   color: #817549;
   font-size: clamp(21px, 5.5vw, 29px);
   line-height: 1;
+  text-align: center;
 }
 
 .scroll .block .vr {
@@ -580,10 +566,10 @@ input {
 }
 
 .btn-save {
-  width: 100%;
-  height: 82px;
+  width: 280px;
+  height: 70px;
   background-image: url('/assets/save-button-bg.png');
-  font-size: clamp(27px, 7.4vw, 38px);
+  font-size: clamp(27px, 6.8vw, 38px);
   letter-spacing: 0.12em;
 }
 

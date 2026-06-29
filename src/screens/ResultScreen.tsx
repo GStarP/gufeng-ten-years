@@ -1,25 +1,25 @@
-import { useRef, useState } from 'react'
-import type { Game } from '../state/useGame'
-import { YEARS } from '../types'
-import CoverImage from '../components/CoverImage'
-import QrCode from '../components/QrCode'
-import { exportElementImage } from '../lib/exportElementImage'
+import { useRef, useState } from "react";
+import type { Game } from "../state/useGame";
+import { YEARS } from "../types";
+import CoverImage from "../components/CoverImage";
+import QrCode from "../components/QrCode";
+import { exportElementImage } from "../lib/exportElementImage";
 
 interface Props {
-  game: Game
+  game: Game;
 }
 export default function ResultScreen({ game }: Props) {
-  const { state, songs } = game
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [saving, setSaving] = useState(false)
+  const { state, songs } = game;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const [saving, setSaving] = useState(false);
 
   const onSave = () => {
-    if (!scrollRef.current) return
-    void exportElementImage(scrollRef.current, 'gufeng-ten-years.png', {
+    if (!scrollRef.current) return;
+    void exportElementImage(scrollRef.current, "gufeng-ten-years.png", {
       onLoading: () => setSaving(true),
       onDone: () => setSaving(false),
-    }).catch(() => {})
-  }
+    }).catch(() => {});
+  };
 
   return (
     <div className="app-frame result-layout">
@@ -29,15 +29,24 @@ export default function ResultScreen({ game }: Props) {
           <img className="de" src="/assets/de-badge.png" alt="的" />
           <div className="sub">古风十年</div>
         </div>
-        <img className="result-divider" src="/assets/result-divider.png" alt="分隔线" />
+        <img
+          className="result-divider"
+          src="/assets/result-divider.png"
+          alt="分隔线"
+        />
         <div className="blocks">
           {YEARS.map((y) => {
-            const idx = state.selections[y]
-            const song = idx !== undefined ? songs[String(y)]?.[idx] : undefined
-            if (!song) return null
+            const idx = state.selections[y];
+            const song =
+              idx !== undefined ? songs[String(y)]?.[idx] : undefined;
+            if (!song) return null;
             return (
               <div className="block" key={y}>
-                <CoverImage src={song.cover} alt={`${song.title} 封面`} className="cover" />
+                <CoverImage
+                  src={song.cover}
+                  alt={`${song.title} 封面`}
+                  className="cover"
+                />
                 <div className="yr">{y}</div>
                 <div className="vr" aria-hidden="true" />
                 <div className="meta">
@@ -45,7 +54,7 @@ export default function ResultScreen({ game }: Props) {
                   <div className="a">{song.artist}</div>
                 </div>
               </div>
-            )
+            );
           })}
         </div>
         <div className="qr-row">
@@ -54,9 +63,15 @@ export default function ResultScreen({ game }: Props) {
         </div>
       </div>
       <div className="result-bar">
-        <button className="btn-cinnabar btn-save" onClick={onSave} disabled={saving}>保存为图片</button>
+        <button
+          className="btn-cinnabar btn-save"
+          onClick={onSave}
+          disabled={saving}
+        >
+          保存图片
+        </button>
       </div>
       {saving && <div className="loading-overlay">生成中…</div>}
     </div>
-  )
+  );
 }
