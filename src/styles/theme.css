@@ -389,7 +389,7 @@ input {
 .song-card .thumb {
   width: 48px;
   height: 48px;
-  margin-left: 4px;
+  margin-left: 2px;
   border-radius: 5px;
   flex-shrink: 0;
   object-fit: cover;
@@ -422,8 +422,9 @@ input {
 }
 
 .song-card .song-play {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
   border: 0;
   border-radius: 50%;
   background: var(--cinnabar);
@@ -432,15 +433,15 @@ input {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  padding-left: 2px;
 }
 
 .song-card .play-icon {
   width: 0;
   height: 0;
-  border-top: 7px solid transparent;
-  border-bottom: 7px solid transparent;
-  border-left: 11px solid #fff8ea;
+  margin-left: 1px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid #fff8ea;
 }
 
 .song-card .song-play:active {
