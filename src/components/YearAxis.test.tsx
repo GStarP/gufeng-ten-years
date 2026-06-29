@@ -7,8 +7,8 @@ import { YEARS } from '../types'
 describe('YearAxis', () => {
   it('渲染全部年份', () => {
     render(<YearAxis years={YEARS} current={2017} selectedYears={{}} onJump={() => {}} />)
-    expect(screen.getByText('2015')).toBeInTheDocument()
-    expect(screen.getByText('2025')).toBeInTheDocument()
+    expect(screen.getByText(String(YEARS[0]))).toBeInTheDocument()
+    expect(screen.getByText(String(YEARS[YEARS.length - 1]))).toBeInTheDocument()
   })
 
   it('当前年有 current 样式', () => {
@@ -29,9 +29,10 @@ describe('YearAxis', () => {
 
   it('点击某年触发 onJump', async () => {
     const onJump = vi.fn()
+    const targetYear = 2018
     render(<YearAxis years={YEARS} current={2017} selectedYears={{}} onJump={onJump} />)
-    await userEvent.click(screen.getByText('2019'))
-    expect(onJump).toHaveBeenCalledWith(2019)
+    await userEvent.click(screen.getByText(String(targetYear)))
+    expect(onJump).toHaveBeenCalledWith(targetYear)
   })
 
   it('当前年份变化时滚动到中间', () => {
@@ -48,7 +49,7 @@ describe('YearAxis', () => {
         inline: 'center',
       })
 
-      rerender(<YearAxis years={YEARS} current={2019} selectedYears={{}} onJump={() => {}} />)
+      rerender(<YearAxis years={YEARS} current={2018} selectedYears={{}} onJump={() => {}} />)
 
       expect(scrollIntoView).toHaveBeenLastCalledWith({
         behavior: 'smooth',

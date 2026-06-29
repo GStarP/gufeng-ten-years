@@ -20,7 +20,7 @@ export type Action =
 
 export const initialState: GameState = {
   screen: 'home',
-  currentYear: 2015,
+  currentYear: YEARS[0],
   selections: {},
   circleName: '',
 };
@@ -30,7 +30,7 @@ const allSelected = (s: Selections): boolean => YEARS.every((y) => s[y] !== unde
 export function gameReducer(state: GameState, action: Action): GameState {
   switch (action.type) {
     case 'START':
-      return { ...state, screen: 'select', currentYear: 2015 };
+      return { ...state, screen: 'select', currentYear: YEARS[0] };
     case 'SELECT':
       return { ...state, selections: { ...state.selections, [action.year]: action.index } };
     case 'ADVANCE': {
