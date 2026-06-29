@@ -332,9 +332,34 @@ input {
   letter-spacing: 0.08em;
 }
 
+.app-frame:has(> .select-layout) {
+  background: #f4ebd8;
+}
+
+.select-layout {
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.select-layout .year-axis {
+  flex-shrink: 0;
+  background: #f4ebd8;
+}
+
+.select-layout .sel-bar {
+  flex-shrink: 0;
+}
+
+.select-layout .song-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .song-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(1, minmax(0, 1fr));
   gap: 12px;
   padding: 0 24px 24px;
 }
@@ -342,14 +367,14 @@ input {
 .song-card {
   min-height: 86px;
   display: grid;
-  grid-template-columns: 54px minmax(0, 1fr);
+  grid-template-columns: 54px minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
   position: relative;
   padding: 10px;
   border: 1px solid rgba(176, 151, 112, 0.56);
   border-radius: 4px;
-  background: rgba(255, 251, 242, 0.45);
+  background: #fffcf2;
   color: inherit;
   cursor: pointer;
   box-shadow: 0 5px 16px rgba(104, 80, 46, 0.08);
@@ -393,6 +418,26 @@ input {
   line-height: 1.1;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.song-card .song-play {
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(176, 151, 112, 0.56);
+  border-radius: 50%;
+  background: #f3ead8;
+  color: #a93127;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.song-card .song-play:active {
+  transform: scale(0.96);
 }
 
 @keyframes seal-pop {

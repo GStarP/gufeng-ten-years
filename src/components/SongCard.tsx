@@ -8,6 +8,11 @@ interface Props {
 }
 
 export default function SongCard({ song, selected, onSelect }: Props) {
+  const onPlay = (e: React.MouseEvent) => {
+    e.stopPropagation()
+    window.open(song.preview, '_blank', 'noopener,noreferrer')
+  }
+
   return (
     <div
       className={`song-card${selected ? ' selected' : ''}`}
@@ -22,6 +27,14 @@ export default function SongCard({ song, selected, onSelect }: Props) {
         <div className="title">{song.title}</div>
         <div className="artist">{song.artist}</div>
       </div>
+      <button
+        type="button"
+        className="song-play"
+        onClick={onPlay}
+        aria-label={`试听 ${song.title}`}
+      >
+        ▶
+      </button>
     </div>
   )
 }

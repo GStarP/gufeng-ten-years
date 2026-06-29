@@ -17,7 +17,7 @@ export default function SelectScreen({ game }: Props) {
   const canAdvance = selectedIndex !== undefined;
 
   return (
-    <div className="app-frame">
+    <div className="app-frame select-layout">
       <YearAxis
         years={YEARS}
         current={year}
