@@ -490,11 +490,19 @@ input {
 .scroll .block {
   min-height: 58px;
   display: grid;
-  grid-template-columns: 48px 58px 1px minmax(0, 1.35fr) minmax(54px, 0.8fr);
+  grid-template-columns: 48px 58px 1px minmax(0, 1fr);
   align-items: center;
   gap: 10px;
   padding: 6px 0;
   border-bottom: 1px solid rgba(177, 151, 110, 0.34);
+}
+
+.scroll .block .meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
 }
 
 .scroll .block .cover {
@@ -566,6 +574,8 @@ input {
 .result-bar {
   padding: 24px;
   padding-top: 16px;
+  display: flex;
+  justify-content: center;
   background: linear-gradient(to top, rgba(243, 234, 216, 0.94), rgba(243, 234, 216, 0));
 }
 
@@ -617,7 +627,7 @@ input {
   }
 
   .scroll .block {
-    grid-template-columns: 44px 54px 1px minmax(74px, 1fr) minmax(48px, 0.72fr);
+    grid-template-columns: 44px 54px 1px minmax(0, 1fr);
     gap: 9px;
   }
 

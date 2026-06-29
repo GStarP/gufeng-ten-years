@@ -40,8 +40,10 @@ export default function ResultScreen({ game }: Props) {
                 <CoverImage src={song.cover} alt={`${song.title} 封面`} className="cover" />
                 <div className="yr">{y}</div>
                 <div className="vr" aria-hidden="true" />
-                <div className="t">{song.title}</div>
-                <div className="a">{song.artist}</div>
+                <div className="meta">
+                  <div className="t">{song.title}</div>
+                  <div className="a">{song.artist}</div>
+                </div>
               </div>
             )
           })}
