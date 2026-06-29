@@ -1,6 +1,5 @@
 import type { Song } from '../types'
 import CoverImage from './CoverImage'
-import SealStamp from './SealStamp'
 
 interface Props {
   song: Song
@@ -23,17 +22,6 @@ export default function SongCard({ song, selected, onSelect }: Props) {
         <div className="title">{song.title}</div>
         <div className="artist">{song.artist}</div>
       </div>
-      <a
-        className="play"
-        href={song.preview}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="播放"
-        onClick={(e) => e.stopPropagation()}
-      >
-        ▶
-      </a>
-      {selected && <SealStamp />}
     </div>
   )
 }

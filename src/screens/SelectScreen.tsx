@@ -19,6 +19,12 @@ export default function SelectScreen({ game }: Props) {
   return (
     <div className="app-frame">
       <YearAxis years={YEARS} current={year} selectedYears={state.selections} onJump={jumpTo} />
+      <SelectionBar
+        picked={pickedSong ? { title: pickedSong.title, artist: pickedSong.artist, cover: pickedSong.cover } : null}
+        disabled={!canAdvance}
+        advanceLabel={allDone ? '完成' : '继续'}
+        onAdvance={advance}
+      />
       <div className="song-grid fade-in" key={year}>
         {list.map((song, i) => (
           <SongCard
@@ -29,12 +35,6 @@ export default function SelectScreen({ game }: Props) {
           />
         ))}
       </div>
-      <SelectionBar
-        picked={pickedSong ? { title: pickedSong.title, artist: pickedSong.artist } : null}
-        disabled={!canAdvance}
-        advanceLabel={allDone ? '完成' : '继续'}
-        onAdvance={advance}
-      />
     </div>
   )
 }

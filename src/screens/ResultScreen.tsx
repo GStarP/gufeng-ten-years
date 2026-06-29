@@ -23,13 +23,13 @@ export default function ResultScreen({ game }: Props) {
 
   return (
     <div className="app-frame result-layout">
-      <div className="scroll" ref={scrollRef}>
+      <div className="scroll result-poster" ref={scrollRef}>
         <div className="head">
           <div className="circlename">{state.circleName}</div>
-          <div className="de">的</div>
+          <img className="de" src="/assets/de-badge.png" alt="的" />
           <div className="sub">古风十年</div>
         </div>
-        <div className="divider"><span className="ln" /><span className="mark">❖</span><span className="ln" /></div>
+        <img className="result-divider" src="/assets/result-divider.png" alt="分隔线" />
         <div className="blocks">
           {YEARS.map((y) => {
             const idx = state.selections[y]
@@ -38,11 +38,10 @@ export default function ResultScreen({ game }: Props) {
             return (
               <div className="block" key={y}>
                 <CoverImage src={song.cover} alt={`${song.title} 封面`} className="cover" />
-                <div>
-                  <div className="yr">{y}</div>
-                  <div className="t">{song.title}</div>
-                  <div className="a">{song.artist}</div>
-                </div>
+                <div className="yr">{y}</div>
+                <div className="vr" aria-hidden="true" />
+                <div className="t">{song.title}</div>
+                <div className="a">{song.artist}</div>
               </div>
             )
           })}
@@ -53,7 +52,7 @@ export default function ResultScreen({ game }: Props) {
         </div>
       </div>
       <div className="result-bar">
-        <button className="btn-cinnabar" onClick={onSave} disabled={saving}>保存为图片</button>
+        <button className="btn-cinnabar btn-save" onClick={onSave} disabled={saving}>保存为图片</button>
       </div>
       {saving && <div className="loading-overlay">生成中…</div>}
     </div>

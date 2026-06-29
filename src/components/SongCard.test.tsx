@@ -19,18 +19,14 @@ describe('SongCard', () => {
     expect(onSelect).toHaveBeenCalled()
   })
 
-  it('▶播放 是新标签链接，点击不触发 onSelect', async () => {
-    const onSelect = vi.fn()
-    render(<SongCard song={song} selected={false} onSelect={onSelect} />)
-    const play = screen.getByLabelText('播放')
-    expect(play).toHaveAttribute('href', 'https://music/x')
-    expect(play).toHaveAttribute('target', '_blank')
-    await userEvent.click(play)
-    expect(onSelect).not.toHaveBeenCalled()
+  it('不渲染播放入口', () => {
+    render(<SongCard song={song} selected={false} onSelect={() => {}} />)
+    expect(screen.queryByLabelText('播放')).not.toBeInTheDocument()
+    expect(screen.queryByRole('link')).not.toBeInTheDocument()
   })
 
-  it('selected 时出现印章', () => {
+  it('selected 时不再出现印章', () => {
     render(<SongCard song={song} selected={true} onSelect={() => {}} />)
-    expect(screen.getByLabelText('已选')).toBeInTheDocument()
+    expect(screen.queryByLabelText('已选')).not.toBeInTheDocument()
   })
 })
