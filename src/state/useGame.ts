@@ -1,5 +1,6 @@
 import { useReducer, useCallback } from 'react'
 import { gameReducer, initialState } from './gameReducer'
+import type { GameState } from './gameReducer'
 import type { Year, SongMap } from '../types'
 import songsData from '../data/songs.json'
 
@@ -13,7 +14,8 @@ export function useGame() {
   const jumpTo = useCallback((year: Year) => dispatch({ type: 'JUMP_TO', year }), [])
   const setCircle = useCallback((value: string) => dispatch({ type: 'SET_CIRCLE', value }), [])
   const generate = useCallback(() => dispatch({ type: 'GENERATE' }), [])
-  return { state, start, select, advance, jumpTo, setCircle, generate, songs }
+  const debugSetState = useCallback((next: GameState) => dispatch({ type: 'DEBUG_SET_STATE', state: next }), [])
+  return { state, start, select, advance, jumpTo, setCircle, generate, debugSetState, songs }
 }
 
 export type Game = ReturnType<typeof useGame>

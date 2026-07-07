@@ -672,18 +672,159 @@ input {
   opacity: 0.5;
 }
 
-/* ---------- Loading overlay ---------- */
-.loading-overlay {
+/* ---------- Modal 弹窗 ---------- */
+.modal-mask {
   position: fixed;
   inset: 0;
   z-index: 99;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-  font-size: 28px;
+  padding: 24px;
+  background: rgba(20, 15, 8, 0.52);
+  animation: modal-fade 0.18s ease-out;
+}
+
+.modal-card {
+  min-width: 240px;
+  max-width: 100%;
+  padding: 28px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  background: var(--paper);
+  border: 1px solid rgba(178, 145, 93, 0.5);
+  border-radius: 6px;
+  box-shadow: 0 12px 32px rgba(30, 20, 8, 0.34);
+}
+
+.modal-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-text {
+  margin: 0;
+  color: var(--ink-strong);
   font-family: var(--font-title);
+  font-size: 22px;
+  line-height: 32px;
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+@keyframes modal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- DevConsole（仅 localhost 显示） ---------- */
+.dev-console {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 200;
+  opacity: 0.55;
+  transition: opacity 0.14s ease;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+.dev-console:hover,
+.dev-console:focus-within {
+  opacity: 1;
+}
+
+.dev-toggle {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 15, 8, 0.72);
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dev-panel {
+  min-width: 168px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: rgba(20, 15, 8, 0.86);
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+}
+
+.dev-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.dev-panel-title {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  opacity: 0.75;
+}
+
+.dev-close {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-size: 18px;
+  line-height: 1;
+  padding: 0;
+}
+
+.dev-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dev-btn {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  text-align: left;
+}
+
+.dev-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.dev-btn:active {
+  transform: translateY(1px);
 }
 
 /* ---------- Motion ---------- */

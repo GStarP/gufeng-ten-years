@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import type { Game } from "../state/useGame";
 import { YEARS } from "../types";
 import CoverImage from "../components/CoverImage";
+import Modal from "../components/Modal";
 import QrCode from "../components/QrCode";
 import { exportElementImage } from "../lib/exportElementImage";
 
@@ -78,7 +79,9 @@ export default function ResultScreen({ game }: Props) {
           保存图片
         </button>
       </div>
-      {saving && <div className="loading-overlay">生成中…</div>}
+      <Modal open={saving}>
+        <p className="modal-text">生成中…</p>
+      </Modal>
     </div>
   );
 }

@@ -16,7 +16,8 @@ export type Action =
   | { type: 'ADVANCE' }
   | { type: 'JUMP_TO'; year: Year }
   | { type: 'SET_CIRCLE'; value: string }
-  | { type: 'GENERATE' };
+  | { type: 'GENERATE' }
+  | { type: 'DEBUG_SET_STATE'; state: GameState };
 
 export const initialState: GameState = {
   screen: 'home',
@@ -46,6 +47,8 @@ export function gameReducer(state: GameState, action: Action): GameState {
     case 'GENERATE':
       if (state.circleName.trim() !== '' && allSelected(state.selections)) return { ...state, screen: 'result' };
       return state;
+    case 'DEBUG_SET_STATE':
+      return action.state;
     default:
       return state;
   }
