@@ -64,7 +64,14 @@ export default function ResultScreen({ game }: Props) {
       </div>
       <div className="result-bar">
         <button
-          className="btn-cinnabar btn-save"
+          className="bar-btn"
+          onClick={() => window.location.reload()}
+          disabled={saving}
+        >
+          重新开始
+        </button>
+        <button
+          className="bar-btn primary"
           onClick={onSave}
           disabled={saving}
         >
